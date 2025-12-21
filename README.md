@@ -1,6 +1,6 @@
 # Janus-Epimetheus Simulator
 
-Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps).
+Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps#janus-sim).
 
 A Java-based N-body gravitational simulator by Professor Robert Vanderbei, Princeton University, for Saturn's co-orbital moons Janus and Epimetheus. This simulation demonstrates the unique "horseshoe orbit" dynamics where these two moons periodically swap orbital positions.
 
