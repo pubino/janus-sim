@@ -2,7 +2,6 @@ package astro.galaxy;
 
 import java.awt.*;
 import java.awt.event.*;
-import java.applet.*;
 // import java.awt.image.*;
 // import java.util.*;
 // import java.io.*;
@@ -12,7 +11,7 @@ import javax.swing.*;
 
 import myutil.*;
 
-public class Janus extends JApplet implements ActionListener, WindowListener,
+public class Janus extends JPanel implements SimApp, ActionListener, WindowListener,
 						ItemListener
 {	
 	JTextField DT;
@@ -210,7 +209,7 @@ public class Janus extends JApplet implements ActionListener, WindowListener,
 	    cc.setSize(500,500);
 	    cc.setVisible(true);
 
-	    Container c = getContentPane();
+	    Container c = this;
 	    c.setLayout(new BoxLayout(c, BoxLayout.Y_AXIS));
 	    c.add(cc);
 	    c.add(cp1);
@@ -220,6 +219,10 @@ public class Janus extends JApplet implements ActionListener, WindowListener,
 	    c.add(bp);
 	    // add(cc);
 	    // cc.show();
+	}
+
+	public void start() {
+		// No-op for this simulation
 	}
 
 	public void itemStateChanged(ItemEvent e) {
