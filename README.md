@@ -1,5 +1,42 @@
 # Janus-Epimetheus Simulator
 
+[Run in your browser](https://pubino.github.io/janus-sim/).
+
+The browser includes all 22 original presets and both integrators. Leapfrog
+preserves the radius-based force floor and the source-specific J2 term after
+the initial force evaluation. Hermite preserves the Java predictor–corrector
+and jerk update. Variable stepping scales the minimum pairwise L1
+distance-to-speed ratio. Presets that trigger the periodic velocity kicks
+use the original schedule. The build uses a fixed seed so the original
+draws and reset behavior are reproducible.
+
+The two Saturn/Janus particle presets support changing the body count. The
+grouped variant accepts counts the Java initializer fills completely.
+The other presets use their published Java body counts.
+
+The Python model runs in a Pyodide worker. The container suite checks the
+port against the original Java app and exercises the browser controls.
+
+### Browser development
+
+```sh
+docker-compose up --build preview
+# Open http://localhost:8000
+docker-compose run --build --rm js-check
+docker-compose run --build --rm test
+```
+
+For a local test with JDK 25, uv and Node installed:
+
+```sh
+uv sync --locked --python 3.13.12
+uv run python scripts/build_site.py
+uv run playwright install --only-shell chromium
+uv run python -m unittest discover -s tests -v
+npm ci
+npm run check
+```
+
 Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps#janus-sim).
 
 A Java-based N-body gravitational simulator by Professor Robert Vanderbei, Princeton University, for Saturn's co-orbital moons Janus and Epimetheus. This simulation demonstrates the unique "horseshoe orbit" dynamics where these two moons periodically swap orbital positions.
